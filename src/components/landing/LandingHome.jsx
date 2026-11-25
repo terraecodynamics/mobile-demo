@@ -324,15 +324,15 @@ export default function LandingHome() {
       {/* Navigation — transparent over assemble hero */}
       <nav className="absolute left-0 right-0 top-0 z-50 px-4 pt-4 sm:px-6 sm:pt-6" style={{ margin: 0 }}>
         <div className="mx-auto max-w-7xl px-2 py-2.5 sm:px-3 sm:py-3">
-          <div className="flex items-center justify-between gap-3">
-            <div className="flex min-w-0 flex-1 items-center gap-4 sm:gap-5 lg:gap-7 xl:gap-9">
+          <div className="relative flex h-11 items-center sm:h-12">
+            <div className="flex min-w-0 flex-1 items-center justify-start">
               <button
                 type="button"
                 onClick={(e) => {
                   scrollToSection('home', e);
                   setIsMobileMenuOpen(false);
                 }}
-                className="flex min-w-0 shrink-0 items-center rounded-lg outline-none transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:ring-orange-500/70"
+                className="flex h-9 shrink-0 items-center rounded-lg outline-none transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:ring-orange-500/70"
                 aria-label="Kronis home"
               >
                 <Image
@@ -341,70 +341,37 @@ export default function LandingHome() {
                   width={112}
                   height={41}
                   priority
-                  className="h-7 w-auto max-w-[9rem] object-contain object-left sm:h-8 sm:max-w-[10rem]"
+                  className="h-8 w-auto max-w-[10rem] object-contain object-left"
                 />
               </button>
+            </div>
 
-              <div className="hidden min-w-0 items-center gap-4 lg:flex lg:gap-5 xl:gap-7">
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    scrollToSection('home', e);
-                    setIsMobileMenuOpen(false);
-                  }}
-                  className="shrink-0 text-sm font-medium text-zinc-900 transition-colors hover:text-orange-600 xl:text-base"
-                  style={{ fontFamily: dmSans.style.fontFamily }}
-                >
-                  Home
-                </button>
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    scrollToSection('about', e);
-                    setIsMobileMenuOpen(false);
-                  }}
-                  className="shrink-0 text-sm font-medium text-zinc-900 transition-colors hover:text-orange-600 xl:text-base"
-                  style={{ fontFamily: dmSans.style.fontFamily }}
-                >
-                  About
-                </button>
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    scrollToSection('pump-showcase', e);
-                    setIsMobileMenuOpen(false);
-                  }}
-                  className="shrink-0 text-sm font-medium text-zinc-900 transition-colors hover:text-orange-600 xl:text-base"
-                  style={{ fontFamily: dmSans.style.fontFamily }}
-                >
-                  Pump
-                </button>
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    scrollToSection('platform', e);
-                    setIsMobileMenuOpen(false);
-                  }}
-                  className="shrink-0 text-sm font-medium text-zinc-900 transition-colors hover:text-orange-600 xl:text-base"
-                  style={{ fontFamily: dmSans.style.fontFamily }}
-                >
-                  Platform
-                </button>
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    scrollToSection('features', e);
-                    setIsMobileMenuOpen(false);
-                  }}
-                  className="shrink-0 text-sm font-medium text-zinc-900 transition-colors hover:text-orange-600 xl:text-base"
-                  style={{ fontFamily: dmSans.style.fontFamily }}
-                >
-                  Features
-                </button>
+            <div className="pointer-events-none absolute inset-x-0 top-1/2 hidden -translate-y-1/2 items-center justify-center lg:flex">
+              <div className="pointer-events-auto flex items-center gap-8 xl:gap-10">
+                {[
+                  { label: 'Home', id: 'home' },
+                  { label: 'About', id: 'about' },
+                  { label: 'Pump', id: 'pump-showcase' },
+                  { label: 'Platform', id: 'platform' },
+                  { label: 'Features', id: 'features' },
+                ].map((item) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={(e) => {
+                      scrollToSection(item.id, e);
+                      setIsMobileMenuOpen(false);
+                    }}
+                    className="inline-flex h-9 items-center whitespace-nowrap text-sm font-medium leading-none text-zinc-900 transition-colors hover:text-orange-600 xl:text-base"
+                    style={{ fontFamily: dmSans.style.fontFamily }}
+                  >
+                    {item.label}
+                  </button>
+                ))}
               </div>
             </div>
 
-            <div className="flex shrink-0 items-center gap-1 sm:gap-2">
+            <div className="flex min-w-0 flex-1 items-center justify-end gap-1 sm:gap-2">
               <button
                 type="button"
                 className="relative hidden rounded-full p-2 text-zinc-900 transition-colors hover:bg-black/5 hover:text-orange-600 sm:block"
